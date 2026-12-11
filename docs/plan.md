@@ -1,5 +1,5 @@
 **Project Plan**
-
+ 1. **Pages**
 -- Public pages--
 - Home `/` : main heading, short introduction, and featured services. All text comes from the database.
 - About `/about` : text about the company, loaded from the database.
@@ -18,3 +18,52 @@
 - Services `/admin/services` : only for admins. Shows all services in a table. The admin can add a new service (title and description), edit a service, delete a service, and choose if a service is featured. Changes appear on the Services page, and featured services appear on the Home page.
 - Users `/admin/users` : only for admins. Shows all user accounts in a table (name, email, role, and status). The admin can activate or deactivate an account. A deactivated user cannot log in or use protected features. Accounts are not deleted, so a deactivated account can be activated again.
 - Contact messages `/admin/messages` : only for admins. Shows all contact messages name, email, message, and date. The admin can read and delete messages.
+
+2. **Database tables**
+
+**users:**
+- id (int) : unique number for each user
+- name (string) : the user's name, from the Sign up form
+- email (string, unique) : used to log in
+- password_hash (string) : the password saved as a hash
+- bio (text) : short biography, edited in the Profile page
+- role (string) : "user" or "admin"
+- is_active (boolean) : false if the admin deactivated the account
+- created_at (datetime) : when the account was created
+
+**website_content:**
+   --This table has only one row edited by the admin--
+- id (int)
+- home_heading (string) : main heading on the Home page
+- home_intro (text) : short introduction on the Home page
+- about_text (text) : text on the About page
+
+**services:**
+- id (int)
+- title (string) : service name
+- description (text) : service description
+- is_featured (boolean) : true if the service is shown on the Home page
+
+**contact_messages:**
+- id (int)
+- name (string) : sender's name
+- email (string) : sender's email
+- message (text) : the message
+- created_at (datetime) : when the message was sent
+
+3.  **Roles**
+
+| Action                           | Visitor | User | Admin |
+|                                  |         |      |       |
+| Browse public pages              | Yes     | Yes  | Yes   |
+| Send a contact message           | Yes     | Yes  | Yes   |
+| Sign up and log in               | Yes     | -    | -     |
+| View and edit own profile        | No      | Yes  | Yes   |
+| Change own password              | No      | Yes  | Yes   |
+| Edit website content             | No      | No   | Yes   |
+| Add, edit, delete services       | No      | No   | Yes   |
+| Activate or deactivate users     | No      | No   | Yes   |
+| Read and delete contact messages | No      | No   | Yes   |
+
+
+
