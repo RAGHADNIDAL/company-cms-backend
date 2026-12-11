@@ -1,5 +1,7 @@
 **Project Plan**
+
  1. **Pages**
+ 
 -- Public pages--
 - Home `/` : main heading, short introduction, and featured services. All text comes from the database.
 - About `/about` : text about the company, loaded from the database.
@@ -51,19 +53,6 @@
 - message (text) : the message
 - created_at (datetime) : when the message was sent
 
-3.  **Roles**
-
-| Action                           | Visitor | User | Admin |
-|                                  |         |      |       |
-| Browse public pages              | Yes     | Yes  | Yes   |
-| Send a contact message           | Yes     | Yes  | Yes   |
-| Sign up and log in               | Yes     | -    | -     |
-| View and edit own profile        | No      | Yes  | Yes   |
-| Change own password              | No      | Yes  | Yes   |
-| Edit website content             | No      | No   | Yes   |
-| Add, edit, delete services       | No      | No   | Yes   |
-| Activate or deactivate users     | No      | No   | Yes   |
-| Read and delete contact messages | No      | No   | Yes   |
 
 
 
