@@ -1,4 +1,6 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field,EmailStr
+from datetime import datetime 
+
 
 
 # What the admin sends to add or edit a service (no id)
@@ -16,3 +18,36 @@ class ServiceOut(BaseModel):
     title: str
     description: str
     is_featured: bool
+
+# What the admin sends to edit the website content
+class ContentUpdate(BaseModel):
+    home_heading: str = Field(min_length=1, max_length=255)
+    home_intro: str = Field(min_length=1)
+    about_text: str = Field(min_length=1)
+
+
+# What the API sends back
+class ContentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    home_heading: str
+    home_intro: str
+    about_text: str
+
+# What the visitor sends from the contact form
+class MessageCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    email: EmailStr
+    message: str = Field(min_length=1)
+
+
+# What the API sends back to the admin
+class MessageOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    email: EmailStr
+    message: str
+    created_at: datetime
