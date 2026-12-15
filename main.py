@@ -1,7 +1,7 @@
 from fastapi import FastAPI
-
+from routers import services
 app = FastAPI(title="Company CMS API")
-
+app.include_router(services.router)
 
 @app.get("/")
 def root():
