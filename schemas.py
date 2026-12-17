@@ -70,3 +70,8 @@ class UserOut(BaseModel):
     role: str
     is_active: bool
     created_at: datetime
+
+# What the API sends back after login
+class Token(BaseModel):
+    access_token: str
+    token_type: str
