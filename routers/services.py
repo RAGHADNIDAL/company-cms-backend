@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import Service
 from schemas import ServiceCreate, ServiceOut
+from security import require_admin
 
 router = APIRouter(prefix="/services", tags=["Services"])
 
@@ -25,7 +26,7 @@ def get_service(service_id: int, db: Session = Depends(get_db)):
 
 
 # CREATE
-@router.post("", response_model=ServiceOut, status_code=status.HTTP_201_CREATED)
+@router.post("", response_model=ServiceOut, status_code=status.HTTP_201_CREATED, dependencies=[Depends(require_admin)])
 def create_service(data: ServiceCreate, db: Session = Depends(get_db)):
     service = Service(**data.model_dump())
     db.add(service)
@@ -35,7 +36,7 @@ def create_service(data: ServiceCreate, db: Session = Depends(get_db)):
 
 
 # UPDATE
-@router.put("/{service_id}", response_model=ServiceOut)
+@router.put("/{service_id}", response_model=ServiceOut, dependencies=[Depends(require_admin)])
 def update_service(service_id: int, data: ServiceCreate, db: Session = Depends(get_db)):
     service = db.get(Service, service_id)
     if service is None:
@@ -48,7 +49,7 @@ def update_service(service_id: int, data: ServiceCreate, db: Session = Depends(g
 
 
 # DELETE
-@router.delete("/{service_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/{service_id}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(require_admin)])
 def delete_service(service_id: int, db: Session = Depends(get_db)):
     service = db.get(Service, service_id)
     if service is None:

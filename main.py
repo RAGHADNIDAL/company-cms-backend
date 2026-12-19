@@ -1,16 +1,21 @@
 from fastapi import FastAPI
-from routers import auth, content, messages, services
+from sqlalchemy import text
+
+from database import engine
+from routers import auth, content, messages, services, users
+
 app = FastAPI(title="Company CMS API")
+
 app.include_router(services.router)
 app.include_router(content.router)
 app.include_router(messages.router)
 app.include_router(auth.router)
+app.include_router(users.router)
+
 
 @app.get("/")
 def root():
     return {"message": "Company CMS API is running"}
-from sqlalchemy import text
-from database import engine
 
 
 @app.get("/db-check")
