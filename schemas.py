@@ -71,6 +71,24 @@ class UserOut(BaseModel):
     is_active: bool
     created_at: datetime
 
+class UserUpdate(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    bio: str | None = Field(default=None, max_length=1000)
+
+class PasswordChange(BaseModel):
+    current_password: str
+    new_password: str = Field(min_length=8, max_length=128)
+
+class UserStatusUpdate(BaseModel):
+    is_active: bool
+
+class OverviewOut(BaseModel):
+    users: int
+    active_users: int
+    admins: int
+    services: int
+    messages: int
+
 # What the API sends back after login
 class Token(BaseModel):
     access_token: str

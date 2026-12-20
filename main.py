@@ -2,8 +2,7 @@ from fastapi import FastAPI
 from sqlalchemy import text
 
 from database import engine
-from routers import auth, content, messages, services, users
-
+from routers import admin, auth, content, messages, services, users
 app = FastAPI(title="Company CMS API")
 
 app.include_router(services.router)
@@ -11,6 +10,7 @@ app.include_router(content.router)
 app.include_router(messages.router)
 app.include_router(auth.router)
 app.include_router(users.router)
+app.include_router(admin.router)
 
 
 @app.get("/")
