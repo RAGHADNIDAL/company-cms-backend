@@ -69,7 +69,18 @@ class UserOut(BaseModel):
     bio: str | None
     role: str
     is_active: bool
+    has_password: bool
     created_at: datetime
+
+# What the admin sends to invite someone (no password)
+class UserInvite(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    email: EmailStr
+
+# What the invited user sends from the invite link
+class SetPassword(BaseModel):
+    token: str
+    password: str = Field(min_length=8, max_length=128)
 
 class UserUpdate(BaseModel):
     name: str = Field(min_length=1, max_length=100)

@@ -17,6 +17,7 @@ load_dotenv()
 SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
+INVITE_TOKEN_EXPIRE_HOURS = 48
 
 # The recommended hashing method (Argon2)
 password_hash = PasswordHash.recommended()
@@ -35,8 +36,25 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 
 def create_access_token(user_id: int) -> str:
     expire = datetime.now(UTC) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
-    payload = {"sub": str(user_id), "exp": expire}
+    payload = {"sub": str(user_id), "type": "access", "exp": expire}
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+
+def create_invite_token(user_id: int) -> str:
+    expire = datetime.now(UTC) + timedelta(hours=INVITE_TOKEN_EXPIRE_HOURS)
+    payload = {"sub": str(user_id), "type": "invite", "exp": expire}
+    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+
+def read_invite_token(token: str) -> int | None:
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+    except InvalidTokenError:
+        return None
+
+    if payload.get("type") != "invite" or payload.get("sub") is None:
+        return None
+    return int(payload["sub"])
 
 
 # Guard 1: who is sending this request?
@@ -50,10 +68,11 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         user_id = payload.get("sub")
+        token_type = payload.get("type")
     except InvalidTokenError:
         raise credentials_error
 
-    if user_id is None:
+    if user_id is None or token_type != "access":
         raise credentials_error
 
     user = db.get(User, int(user_id))
