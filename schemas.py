@@ -52,12 +52,6 @@ class MessageOut(BaseModel):
     message: str
     created_at: datetime
 
-# What the user sends to sign up
-class UserCreate(BaseModel):
-    name: str = Field(min_length=1, max_length=100)
-    email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
-
 
 # What the API sends back about a user 
 class UserOut(BaseModel):
@@ -89,6 +83,7 @@ class UserUpdate(BaseModel):
 class PasswordChange(BaseModel):
     current_password: str
     new_password: str = Field(min_length=8, max_length=128)
+    confirm_password: str
 
 class UserStatusUpdate(BaseModel):
     is_active: bool
